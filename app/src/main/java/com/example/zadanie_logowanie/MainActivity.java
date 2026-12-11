@@ -32,11 +32,13 @@ public class MainActivity extends AppCompatActivity {
             message = findViewById(R.id.message);
             message.setText("Autor: Kamil Bodera");
 
-            submitButton.setOnClickListener(v -> {
+            submitButton.setOnClickListener(view -> {
                 if (!email.getText().toString().contains("@")) {
                     message.setText("Nieprawidłowy adres email");
-                } else if (!password.getText().toString().equals()(repeatPassword.getText().toString())) {
+                } else if (!password.getText().toString().equals(repeatPassword.getText().toString())) {
                     message.setText("Hasła sie różnią");
+                } else {
+                    message.setText("Witaj" + email.getText().toString());
                 }
             });
 
